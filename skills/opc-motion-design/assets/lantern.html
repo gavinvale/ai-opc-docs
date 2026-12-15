@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>杉野 · 营灯 01</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #102c2a;
+      color: #faf4dc;
+      font: 17px/1.7 system-ui;
+    }
+    article {
+      height: 210vh;
+    }
+    main {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 8vw;
+      background: radial-gradient(
+        ellipse at 74% 52%,
+        #657566,
+        #163432 44%,
+        #0d2323
+      );
+    }
+    h1 {
+      font: 500 clamp(44px, 6vw, 100px)/1.2 serif;
+      margin: 24px 0;
+    }
+    small {
+      letter-spacing: 0.24em;
+      color: #f6ce86;
+    }
+    p {
+      max-width: 26em;
+    }
+    figure {
+      margin: 0;
+      position: relative;
+      height: 76svh;
+      display: grid;
+      place-items: center;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+    }
+    button,
+    a {
+      display: inline-block;
+      margin: 4px 8px 4px 0;
+      border: 1px solid #dbd5bd;
+      border-radius: 32px;
+      padding: 11px 20px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button[aria-pressed='true'],
+    a {
+      color: #183837;
+      background: #f8dfa6;
+    }
+    button[hidden] {
+      display: none;
+    }
+    button:hover {
+      border-color: #ffc762;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #efb348;
+      outline-offset: 4px;
+    }
+    #fallback {
+      border-block: 22px solid #284947;
+      background: repeating-linear-gradient(90deg, #ffd38b, #fff4ba 6px);
+      width: 130px;
+      height: 200px;
+      border-radius: 20px;
+      box-shadow: 0 0 70px #ffd77566;
+    }
+    section {
+      padding: 8vw;
+      background: #f4efe0;
+      color: #1b3936;
+    }
+    section p {
+      max-width: 45em;
+    }
+    body.alt main {
+      background: #e7dfc9;
+      color: #19332c;
+    }
+    body.alt figure {
+      order: -1;
+    }
+    body.alt small {
+      color: #764519;
+    }
+    body.alt button,
+    body.alt a {
+      border-color: #173b35;
+    }
+    body.alt button[aria-pressed='true'],
+    body.alt a {
+      color: white;
+      background: #163432;
+    }
+    @media (max-width: 760px), (max-height: 570px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 6%;
+        height: auto;
+        min-height: 100svh;
+      }
+      figure {
+        order: -1;
+        width: 100%;
+        height: 38svh;
+        min-height: 210px;
+      }
+      h1 {
+        font-size: 42px;
+        margin: 8px 0;
+      }
+      p {
+        margin: 8px 0;
+      }
+      button,
+      a {
+        font-size: 15px;
+        padding: 9px 14px;
+      }
+      main {
+        background: radial-gradient(ellipse at 50% 20%, #667364, #102c2a 45%);
+      }
+    }
+    @media (prefers-reduced-motion: reduce), (max-height: 600px) {
+      article {
+        height: auto;
+      }
+      main {
+        position: relative;
+      }
+    }
+    #story {
+      background: #143432;
+      color: #faf4dc;
+    }
+    #story h2,
+    #details h2 {
+      font: 500 clamp(32px, 5vw, 72px)/1.2 serif;
+      max-width: 14em;
+    }
+    #story a {
+      background: #fde2a8;
+      color: #142d29;
+    }
+    #ribs {
+      height: 100px;
+      background:
+        repeating-linear-gradient(90deg, #f2ae62aa, transparent 14px),
+        linear-gradient(90deg, #c68549, #fff4ce, #c68549);
+      border-radius: 50% / 12px;
+    }
+    #lab {
+      position: fixed;
+      bottom: 12px;
+      right: 12px;
+      padding: 12px;
+      background: #102c2a;
+      color: #fff;
+      z-index: 2;
+      max-height: 70vh;
+      overflow: auto;
+    }
+    #lab label {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      align-items: center;
+    }
+    #lab summary {
+      cursor: pointer;
+    }
+    #lab button {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+  </style>
+  <article id="start">
+    <main>
+      <div>
+        <small>杉野　/　FIELD LIGHT 01</small>
+        <h1>留一圈暖光</h1>
+        <p>细棱灯罩把光线向四周散开。拆开看看，顶盖、灯罩与底座如何相接。</p>
+        <button aria-pressed="true">整灯</button
+        ><button aria-pressed="false">拆解</button
+        ><a href="#details">查看结构 ↓</a>
+        <p role="status">静态示意</p>
+      </div>
+      <figure aria-label="营灯结构">
+        <div id="fallback"></div>
+        <canvas aria-label="深绿金属顶盖、暖色棱纹灯罩和圆形底座"></canvas>
+      </figure>
+    </main>
+  </article>
+  <section id="details" tabindex="-1">
+    <small style="color: #755321">01　/　材料研究</small>
+    <h2>从光源到外壳</h2>
+    <p>
+      上方是遮光顶盖，中间是竖向棱纹扩散罩，下方是承托光源的底座。这里展示虚构产品的结构关系，光照与尺寸仅作示意。
+    </p>
+  </section>
+  <section id="story">
+    <small>02　/　桌边的光</small>
+    <h2>让光停在桌面，<br />让夜色留在远处。</h2>
+    <div id="ribs" role="img" aria-label="竖向棱纹灯罩的光影示意"></div>
+    <p>
+      围坐时，先看灯罩如何分散亮点。抬头看星空时，再看看顶盖遮住了哪一侧的光。
+    </p>
+    <a href="#spec">核对选购信息</a>
+  </section>
+  <section id="spec">
+    <h2>带它出发之前</h2>
+    <p>
+      桌面使用要看底座与眩光，徒步携带要核对重量与续航。当前为概念款，重量、续航和防水等级均待实测，暂不销售。
+    </p>
+    <a href="#start">返回查看整灯 ↑</a>
+  </section>
+  <details id="lab" hidden>
+    <summary>调试运动</summary>
+    <label
+      >刚度<input id="spring" type="range" min="80" max="240" value="160"
+    /></label>
+    <label
+      >阻尼<input id="damping" type="range" min="14" max="30" value="24"
+    /></label>
+    <label
+      >拆解进度<input id="progress" type="range" min="0" max="100" value="0"
+    /></label>
+    <div id="metrics"></div>
+    <button id="restore">恢复参数</button>
+  </details>
+  <script>
+    const params = new URLSearchParams(location.search)
+    if (params.has('day')) document.body.className = 'alt'
+    const c = document.querySelector('canvas'),
+      buttons = [...document.querySelectorAll('main button')],
+      label = document.querySelector('[role=status]'),
+      still = document.querySelector('#fallback')
+    const reduce = matchMedia(
+      '(prefers-reduced-motion: reduce), (max-height:600px)',
+    )
+    function fallback() {
+      document.querySelector('#lab').hidden = true
+      c.hidden = true
+      still.hidden = false
+      for (const b of buttons) b.hidden = true
+      label.textContent = '静态示意 · 结构说明可直接阅读'
+    }
+    c.addEventListener('webglcontextlost', fallback)
+    function run() {
+      const gl = c.getContext('webgl', { alpha: true, antialias: false })
+      if (!gl) return fallback()
+      const program = gl.createProgram()
+      function shader(type, src) {
+        const s = gl.createShader(type)
+        gl.shaderSource(s, src)
+        gl.compileShader(s)
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+          throw Error(gl.getShaderInfoLog(s))
+        gl.attachShader(program, s)
+      }
+      shader(
+        gl.VERTEX_SHADER,
+        'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}',
+      )
+      shader(
+        gl.FRAGMENT_SHADER,
+        `
+ precision highp float;
+ uniform vec2 size;
+ uniform float split;
+ // Rounded capped cylinders in object space
+ float cylinder(vec3 p,float r,float h){
+ vec2 q=abs(vec2(length(p.xz),p.y))-vec2(r,h)+.03;
+ return min(max(q.x,q.y),0.)+length(max(q,0.))-.03;
+ }
+ vec2 scene(vec3 p){
+ float a=cylinder(p-vec3(0.,.75+.62*split,0.),.65,.09);
+ float b=cylinder(p+vec3(0.,.82+.55*split,0.),.65,.16);
+ float g=cylinder(p,.576,.66);
+ return min(a,b)<g?vec2(min(a,b),0.):vec2(g,1.);
+ }
+ void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*size)/min(size.y,size.x*1.7);
+ vec3 ro=vec3(0.,1.45,5.);
+ vec3 rd=normalize(vec3(uv.x*3.8,uv.y*3.8,-5.));
+ rd.yz=mat2(.961,-.278,.278,.961)*rd.yz;
+
+ float t=0.;vec2 hit;vec3 p;
+ for(int i=0;i<48;i++){p=ro+rd*t;hit=scene(p);if(hit.x<.001||t>9.)break;t+=hit.x;}
+ if(hit.x>.002||t>9.){
+ float halo=.38*exp(-18.*dot(uv,uv));
+ gl_FragColor=vec4(vec3(1.,.65,.22)*halo,halo);return;}
+ vec2 d=vec2(.002,0.);
+ vec3 n=normalize(vec3(scene(p+d.xyy).x-scene(p-d.xyy).x,scene(p+d.yxy).x-scene(p-d.yxy).x,scene(p+d.yyx).x-scene(p-d.yyx).x));
+ vec3 l=normalize(vec3(-.7,1.,.45));
+ float rim=pow(1.-max(0.,dot(n,-rd)),3.);
+ vec3 col=vec3(.055,.14,.13)+vec3(.18,.26,.23)*max(0.,dot(n,l))+vec3(.6)*pow(max(dot(reflect(-l,n),-rd),0.),20.)+rim*.25;
+ if(hit.y>.5){
+ float rib=.5+.5*cos(72.*atan(p.x,p.z));
+ col=mix(vec3(1.,.61,.23),vec3(1.,.965,.73),(.8-.42*abs(p.y)+rib*.2)*(.55+.45*max(n.z,0.)));
+ }
+ gl_FragColor=vec4(col,1.);
+ }`,
+      )
+      gl.linkProgram(program)
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error('link')
+      gl.useProgram(program)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 3, -1, -1, 3]),
+        gl.STATIC_DRAW,
+      )
+      const pos = gl.getAttribLocation(program, 'p')
+      gl.enableVertexAttribArray(pos)
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0)
+      const split = gl.getUniformLocation(program, 'split'),
+        size = gl.getUniformLocation(program, 'size')
+      let x = 0,
+        v = 0,
+        target = 0,
+        frame = 0,
+        prev = 0,
+        slow = 0
+      const find = (s) => document.querySelector(s),
+        spring = find('#spring'),
+        damping = find('#damping'),
+        progress = find('#progress')
+      if (params.has('debug')) find('#lab').hidden = false
+      progress.oninput = () => move(+progress.value / 100)
+      spring.oninput = damping.oninput = () => move(target)
+      find('#restore').onclick = () => {
+        spring.value = 160
+        damping.value = 24
+        move(0)
+      }
+      function draw() {
+        if (params.has('debug'))
+          find('#metrics').textContent =
+            '刚度 ' +
+            spring.value +
+            ' · 阻尼 ' +
+            damping.value +
+            ' · 位置 ' +
+            x.toFixed(2) +
+            ' · 速度 ' +
+            v.toFixed(2)
+        gl.uniform1f(split, x)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        c.dataset.position = x.toFixed(2)
+      }
+      function resize() {
+        const scale = Math.min(
+          devicePixelRatio,
+          (slow >= 4 ? 380 : 800) / Math.max(c.clientWidth, c.clientHeight),
+        )
+        c.width = Math.round(c.clientWidth * scale)
+        c.height = Math.round(c.clientHeight * scale)
+        gl.viewport(0, 0, c.width, c.height)
+        gl.uniform2f(size, c.width, c.height)
+        draw()
+      }
+      function animate(now) {
+        const dt = Math.min(0.032, (now - prev) / 1000)
+        if (prev && now - prev > 48 && ++slow === 4) resize()
+        prev = now
+        v += (+spring.value * (target - x) - +damping.value * v) * dt
+        x += v * dt
+        if (Math.abs(target - x) + Math.abs(v) < 0.003 || reduce.matches) {
+          x = target
+          v = 0
+          frame = prev = 0
+        } else frame = requestAnimationFrame(animate)
+        draw()
+      }
+      function move(value) {
+        target = value
+        progress.value = Math.round(value * 100)
+        buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === value))
+        const message =
+          value === 0
+            ? '整灯 · 棱纹扩散罩'
+            : value === 1
+              ? '拆解 · 顶盖、灯罩、底座'
+              : '拆解中'
+        if (!c.hidden && message !== label.textContent)
+          label.textContent = message
+        if (!frame) frame = requestAnimationFrame(animate)
+      }
+      buttons.forEach((b, i) => (b.onclick = () => move(i)))
+      addEventListener('resize', resize)
+      addEventListener(
+        'scroll',
+        () => {
+          if (!reduce.matches)
+            move(Math.min(1, Math.max(0, scrollY / innerHeight)))
+        },
+        { passive: true },
+      )
+      still.hidden = true
+      resize()
+      move(0)
+    }
+    try {
+      run()
+    } catch (error) {
+      console.error(error)
+      fallback()
+    }
+  </script>
+</html>

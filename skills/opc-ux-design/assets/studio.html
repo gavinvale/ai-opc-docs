@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>南溪印务 · 生产工作台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #1c3441;
+      background: #f5f5ef;
+      font: 16px/1.6 system-ui;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header {
+      padding: 16px 5%;
+      background: #173744;
+      color: white;
+    }
+    header b {
+      letter-spacing: 0.12em;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 5%;
+      margin: 5vh auto;
+      max-width: 1080px;
+      padding: 0 4%;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: white;
+      padding: 10px;
+      border: 1px solid #84949a;
+      border-radius: 5px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button[aria-current],
+    button.primary {
+      background: #146052;
+      color: white;
+      border-color: #146052;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    button:hover {
+      box-shadow: inset 0 0 0 2px #d3a245;
+    }
+    :focus-visible {
+      outline: 3px solid #c45c08;
+      outline-offset: 2px;
+    }
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    nav button {
+      text-align: left;
+      background: none;
+      border: none;
+    }
+    nav button:before {
+      content: attr(data-index);
+      font: 13px monospace;
+      margin-right: 12px;
+    }
+    section {
+      min-width: 0;
+    }
+    h1 {
+      font-size: 32px;
+      margin: 4px 0;
+    }
+    small {
+      letter-spacing: 0.1em;
+      color: #48644c;
+    }
+    .row {
+      padding: 17px 0;
+      border-bottom: 1px solid #cbd2ce;
+    }
+    #work {
+      border-top: 2px solid;
+      margin: 20px 0;
+    }
+    input[type='checkbox'] {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      accent-color: #146052;
+    }
+    textarea {
+      width: 100%;
+    }
+    output {
+      display: block;
+      color: #8d3b16;
+      margin-top: 18px;
+      font-weight: 600;
+    }
+    mark {
+      background: #f9e6bd;
+      padding: 3px 8px;
+    }
+    #paper {
+      background: #ffe9ba;
+      color: #293951;
+      padding: 32px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      font: 30px/1.4 serif;
+    }
+    meter {
+      width: 46%;
+      height: 24px;
+    }
+    @media (max-width: 680px) {
+      main {
+        display: block;
+        margin: 18px auto;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 24px;
+      }
+      nav button {
+        padding: 8px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+  <header><b>▨ 南溪印务</b><span>本地演练 · 虚构数据</span></header>
+  <main>
+    <nav aria-label="业务场景"></nav>
+    <section>
+      <footer>
+        <small>生产工作台 / <span id="index"></span></small
+        ><button id="reset">重置本场景</button>
+      </footer>
+      <h1 tabindex="-1"></h1>
+      <div id="work"></div>
+      <footer id="tools"></footer>
+      <output aria-live="polite"></output>
+    </section>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      work = $('#work'),
+      tools = $('#tools'),
+      statusLine = $('output')
+    let dispose = () => {}
+    function action(text, run, secondary = false) {
+      const b = document.createElement('button')
+      b.textContent = text
+      b.onclick = run
+      if (!secondary) b.className = 'primary'
+      tools.append(b)
+      return b
+    }
+    function tell(message) {
+      statusLine.textContent = message
+    }
+    const flows = {
+      库存调拨() {
+        const selected = new Set(),
+          sent = new Set()
+        let page = 0
+        const items = ['棉纸 120g', '封面纸 240g', '描图纸 90g', '铜版纸 128g']
+        function draw() {
+          work.innerHTML = items
+            .slice(page * 2, page * 2 + 2)
+            .map((name, i) => {
+              const id = page * 2 + i
+              return (
+                '<label class="row"><span><input type="checkbox" value="' +
+                id +
+                '" ' +
+                (selected.has(id) ? 'checked ' : '') +
+                (sent.has(id) ? 'disabled' : '') +
+                '> ' +
+                name +
+                '</span>' +
+                (sent.has(id) ? '已调拨' : '调往二仓 · 1 包') +
+                '</label>'
+              )
+            })
+            .join('')
+          work.querySelectorAll('input').forEach(
+            (el) =>
+              (el.onchange = () => {
+                selected[el.checked ? 'add' : 'delete'](+el.value)
+                tell('跨页已选 ' + selected.size + ' 包')
+              }),
+          )
+        }
+        const turn = action(
+          '下一页',
+          () => {
+            page = 1 - page
+            turn.textContent = page ? '上一页' : '下一页'
+            draw()
+          },
+          true,
+        )
+        action('调拨所选', () => {
+          if (!selected.size) return tell('请先选择纸张')
+          const names = [...selected].map((i) => items[i])
+          selected.forEach((i) => sent.add(i))
+          selected.clear()
+          draw()
+          tell('已调拨 ' + names.join('、'))
+        })
+        draw()
+      },
+      租户切换() {
+        work.innerHTML =
+          '<label class="row">空间<select><option>南溪总店</option><option>城北分店</option></select></label><label class="row">内部备注<input></label>'
+        const drafts = ['', ''],
+          s = $('select'),
+          input = $('#work input')
+        input.oninput = () => (drafts[s.selectedIndex] = input.value)
+        s.onchange = () => {
+          input.value = drafts[s.selectedIndex]
+          tell('当前空间 ' + s.value + '，本地草稿已切换')
+        }
+      },
+      文案助手() {
+        work.innerHTML =
+          '<label>原文<textarea>本周我们推出了新的纸张样本。</textarea></label><p id="preview"></p>'
+        const area = $('textarea'),
+          view = $('#preview')
+        let timer,
+          ready = false,
+          source
+        const start = action('模拟精简', () => {
+          source = area.value
+          ready = false
+          view.textContent = '生成中…'
+          start.disabled = true
+          timer = setTimeout(() => {
+            view.textContent = source
+              .replace('我们推出了新的', '上新')
+              .replace('。', '')
+            ready = true
+            start.disabled = false
+            tell('请核对后采纳')
+          }, 700)
+        })
+        const stop = () => {
+          clearTimeout(timer)
+          start.disabled = false
+          view.textContent = ''
+          ready = false
+        }
+        dispose = stop
+        action(
+          '取消生成',
+          () => {
+            stop()
+            tell('原文未改变')
+          },
+          true,
+        )
+        action(
+          '采纳',
+          () => {
+            if (!ready || area.value !== source)
+              return tell('请基于当前原文重新生成')
+            area.value = view.textContent
+            stop()
+            tell('已采纳')
+          },
+          true,
+        )
+      },
+      采购审批() {
+        work.innerHTML =
+          '<p>采购单 P-014 · 棉纸 10 包</p><label class="row">角色<select><option>申请人</option><option>审核人</option></select></label><label>处理说明<input></label>'
+        const role = $('select'),
+          note = $('#work input')
+        let state = '草稿'
+        function show() {
+          tools.replaceChildren()
+          tell('当前状态 · ' + state)
+          if (role.selectedIndex === 0 && ['草稿', '已驳回'].includes(state))
+            action('提交审批', () => {
+              state = '待审核'
+              note.value = ''
+              show()
+            })
+          if (role.selectedIndex === 1 && state === '待审核') {
+            action('批准', () => {
+              state = '已批准'
+              show()
+            })
+            action(
+              '驳回',
+              () => {
+                if (!note.value.trim()) {
+                  note.focus()
+                  return tell('请填写驳回原因')
+                }
+                state = '已驳回'
+                show()
+              },
+              true,
+            )
+          }
+        }
+        role.onchange = show
+        show()
+      },
+      版面编辑() {
+        work.innerHTML =
+          '<label class="row">标题<input value="纸与四季"></label><div id="paper">纸与四季</div>'
+        const field = $('#work input'),
+          paper = $('#paper'),
+          history = []
+        let size = 30
+        function apply(text, n) {
+          paper.textContent = text
+          paper.style.fontSize = n + 'px'
+          field.value = text
+          size = n
+        }
+        action('应用标题', () => {
+          history.push([paper.textContent, size])
+          apply(field.value, size)
+        })
+        action(
+          '放大字号',
+          () => {
+            history.push([paper.textContent, size])
+            apply(paper.textContent, size + 4)
+          },
+          true,
+        )
+        action(
+          '撤销',
+          () =>
+            history.length ? apply(...history.pop()) : tell('没有可撤销的操作'),
+          true,
+        )
+      },
+      产量分析() {
+        const rows = Array.from({ length: 10000 }, (_, i) =>
+          i % 17 === 0 ? null : i % 5 === 0 ? 0 : i % 101,
+        )
+        function draw(n) {
+          const sample = rows.slice(-n)
+          work.innerHTML = '<p>最近 ' + n + ' 条 · 点击查看组成</p>'
+          for (const [label, test] of [
+            ['无回执', (v) => v === null],
+            ['零产量', (v) => v === 0],
+            ['正常', (v) => v > 0],
+          ]) {
+            const count = sample.filter(test).length,
+              b = document.createElement('button')
+            b.className = 'row'
+            b.style.width = '100%'
+            b.innerHTML =
+              label +
+              '<meter aria-label="' +
+              label +
+              '" max="' +
+              n +
+              '" value="' +
+              count +
+              '"></meter>' +
+              count
+            b.onclick = () =>
+              tell(
+                label +
+                  ' · 最近记录编号 ' +
+                  sample
+                    .flatMap((v, i) =>
+                      test(v) ? [rows.length - n + i + 1] : [],
+                    )
+                    .slice(-3)
+                    .join('、'),
+              )
+            work.append(b)
+          }
+          tell('')
+        }
+        for (const n of [100, 10000])
+          action(n + ' 条', () => draw(n), n === 100)
+        draw(10000)
+      },
+      送样申请() {
+        work.innerHTML =
+          '<label class="row">收件人<input autocomplete="off"></label><label class="row">样册<select><option>春季</option><option>秋季</option></select></label><p id="check"></p>'
+        const name = $('#work input'),
+          book = $('select'),
+          labels = work.querySelectorAll('label')
+        let review = false
+        const next = action('核对申请', () => {
+          if (!review) {
+            if (!name.value.trim()) {
+              name.focus()
+              return tell('请填写收件人')
+            }
+            review = true
+            labels.forEach((l) => (l.hidden = true))
+            labels.forEach((l) => (l.style.display = 'none'))
+            $('#check').textContent = name.value + ' · ' + book.value
+            next.textContent = '提交模拟申请'
+            back.hidden = false
+            tell('尚未提交')
+          } else {
+            tools.replaceChildren()
+            tell('模拟申请成功')
+          }
+        })
+        const back = action(
+          '返回修改',
+          () => {
+            review = false
+            labels.forEach((l) => {
+              l.hidden = false
+              l.style.display = ''
+            })
+            $('#check').textContent = ''
+            next.textContent = '核对申请'
+            back.hidden = true
+            tell('已保留输入')
+            name.focus()
+          },
+          true,
+        )
+        back.hidden = true
+      },
+    }
+    Object.entries(flows).forEach(([name, setup], i) => {
+      const b = document.createElement('button')
+      b.textContent = name
+      b.setAttribute('aria-label', name)
+      b.dataset.index = '0' + (i + 1)
+      b.onclick = () => {
+        dispose()
+        dispose = () => {}
+        work.replaceChildren()
+        tools.replaceChildren()
+        tell('')
+        $('nav [aria-current]')?.removeAttribute('aria-current')
+        b.setAttribute('aria-current', 'page')
+        $('h1').textContent = name
+        $('#index').textContent = b.dataset.index
+        setup()
+        $('#reset').onclick = b.onclick
+        $('h1').focus({ preventScroll: true })
+      }
+      $('nav').append(b)
+    })
+    $('nav button').click()
+  </script>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>折页 · 印样工作区</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #e6e7e5;
+      color: #202e35;
+      font: 15px/1.55 system-ui;
+      --panel: #fafbf9;
+      --accent: #175644;
+      --line: #d0d6d2;
+    }
+    header,
+    footer,
+    .bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    header b {
+      font: 700 22px serif;
+      margin-right: auto;
+    }
+    @supports (backdrop-filter: blur(1px)) {
+      body:not(.solid) header {
+        backdrop-filter: blur(22px);
+        background: #fafbf9eb;
+      }
+    }
+    @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+      body header {
+        backdrop-filter: none !important;
+        background: var(--panel) !important;
+      }
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button[aria-pressed='true'],
+    #save {
+      background: var(--accent);
+      color: white;
+    }
+    :focus-visible {
+      outline: 3px solid #b75b13;
+      outline-offset: 2px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: var(--side, 220px) minmax(0, 1fr) 245px;
+      min-height: 76vh;
+    }
+    nav,
+    aside {
+      padding: 18px;
+      background: var(--panel);
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      text-align: left;
+    }
+    label {
+      display: grid;
+      gap: 6px;
+      margin: 16px 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    figure {
+      margin: auto;
+      padding: 28px 0;
+      width: min(86%, 400px);
+      container-type: inline-size;
+    }
+    #proof {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8%;
+      box-shadow: 0 9px 22px #25383226;
+      aspect-ratio: 3/4;
+      overflow-wrap: anywhere;
+    }
+    #proof span {
+      letter-spacing: 0.16em;
+      font: 4cqw monospace;
+    }
+    h1 {
+      font: 500 13cqw/1.15 serif;
+      margin: 9% 0;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    figcaption {
+      text-align: center;
+      margin-top: 16px;
+    }
+    footer {
+      justify-content: space-between;
+    }
+    nav button {
+      overflow-wrap: anywhere;
+    }
+    output {
+      color: #82320d;
+    }
+    input {
+      accent-color: var(--accent);
+    }
+    @media (max-width: 940px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      header {
+        position: relative;
+      }
+      #pages {
+        display: flex;
+        gap: 6px;
+        overflow: auto;
+      }
+      #pages button {
+        min-width: 100px;
+        width: auto;
+      }
+      #width {
+        display: none;
+      }
+      nav,
+      aside {
+        padding: 14px;
+      }
+      figure {
+        width: min(70%, 320px);
+      }
+    }
+  </style>
+  <header>
+    <b>◩ 折页</b><button id="undo">撤销</button><button id="redo">重做</button
+    ><button id="solid" aria-pressed="false">实色工具栏</button
+    ><button id="reset">重置演示</button>
+  </header>
+  <main>
+    <nav aria-label="印样">
+      <h2>春季特刊 / 03</h2>
+      <label>查找印样<input id="query" type="search" /></label>
+      <div id="pages"></div>
+      <label id="width"
+        >面板宽度<input type="range" min="190" max="300" value="220"
+      /></label>
+    </nav>
+    <figure>
+      <div id="proof">
+        <span>FOLD　/　VOL. 03</span>
+        <h1></h1>
+        <svg viewBox="0 0 300 290" aria-label="抽象山水印纹" role="img">
+          <circle cx="201" cy="79" r="64" fill="currentColor" />
+          <g id="waves" stroke="currentColor" fill="none" stroke-width="3" />
+        </svg>
+        <span>PRINT STUDIES　/　2026</span>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+    <aside>
+      <h2>印样属性</h2>
+      <form>
+        <label>标题<input id="title" maxlength="24" required /></label
+        ><label
+          >纸张与专色<select id="tone">
+            <option>象牙白 · 松绿</option>
+            <option>杏仁黄 · 朱红</option>
+            <option>深海蓝 · 银白</option>
+          </select></label
+        ><button id="save">应用修改</button>
+      </form>
+      <label
+        >演练模式<select id="mode">
+          <option>正常</option>
+          <option>下次应用失败</option>
+          <option>只读</option>
+        </select></label
+      >
+      <p>
+        每份印样独立撤销。输入时使用系统撤销，离开输入框后用 ⌘ / Ctrl + Z
+        撤销已应用修改，加 Shift 重做。
+      </p>
+    </aside>
+  </main>
+  <footer>
+    <output role="status"></output><small>虚构印样 · 仅本标签页保存</small>
+  </footer>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      field = $('#title'),
+      tone = $('#tone'),
+      mode = $('#mode'),
+      query = $('#query')
+    const key = 'opc.fold.v1'
+    const initial = () => ({
+      index: 0,
+      width: 220,
+      solid: false,
+      query: '',
+      docs: ['山间潮汐', '暮色流金', '夜航'].map((title, tone) => ({
+        current: { title, tone },
+        past: [],
+        future: [],
+        draft: null,
+      })),
+    })
+    let state = initial()
+    try {
+      state = JSON.parse(sessionStorage.getItem(key)) || state
+    } catch {}
+    const active = () => state.docs[state.index]
+    const palette = [
+      ['#fff4d9', '#194f40'],
+      ['#ffe0a5', '#a53822'],
+      ['#1f3157', '#efeee4'],
+    ]
+    for (let i = 0; i < 31; i++)
+      $('#waves').insertAdjacentHTML(
+        'beforeend',
+        '<path d="M0 ' +
+          (140 + i * 4) +
+          ' Q100 ' +
+          (10 + i * 8) +
+          ' 160 ' +
+          (155 + i * 4) +
+          ' T300 ' +
+          (125 + i * 5) +
+          '"/>',
+      )
+    function note(text) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify(state))
+      } catch {
+        text += ' · 存储不可用，刷新后丢失'
+      }
+      $('output').textContent = text
+    }
+    function pages() {
+      const box = $('#pages')
+      box.replaceChildren()
+      state.docs.forEach((doc, i) => {
+        if (!doc.current.title.includes(state.query)) return
+        const b = document.createElement('button')
+        b.textContent =
+          '0' + (i + 1) + '　' + doc.current.title + (doc.draft ? ' *' : '')
+        b.setAttribute('aria-pressed', i === state.index)
+        b.onclick = () => {
+          state.index = i
+          render('已切换印样')
+          box.querySelector('[aria-pressed=true]').focus()
+        }
+        box.append(b)
+      })
+      if (!box.children.length) box.textContent = '没有匹配项，请清空搜索'
+    }
+    function render(message) {
+      const doc = active(),
+        value = doc.draft || doc.current,
+        locked = mode.selectedIndex === 2
+      pages()
+      field.value = value.title
+      tone.selectedIndex = value.tone
+      field.disabled = tone.disabled = $('#save').disabled = locked
+      $('h1').textContent = doc.current.title
+      $('figcaption').textContent =
+        '0' + (state.index + 1) + ' / ' + tone.options[doc.current.tone].text
+      const [paper, ink] = palette[doc.current.tone]
+      $('#proof').style.cssText = '--paper:' + paper + ';--ink:' + ink
+      for (const [id, stack] of [
+        ['undo', doc.past],
+        ['redo', doc.future],
+      ])
+        $('#' + id).disabled = locked || !stack.length || !!doc.draft
+      $('#solid').setAttribute('aria-pressed', state.solid)
+      document.body.classList.toggle('solid', state.solid)
+      document.body.style.setProperty('--side', state.width + 'px')
+      $('#width input').value = state.width
+      query.value = state.query
+      note(message + (doc.draft ? ' · 草稿未应用' : ''))
+    }
+    $('form').oninput = () => {
+      const doc = active()
+      doc.draft =
+        field.value === doc.current.title &&
+        tone.selectedIndex === doc.current.tone
+          ? null
+          : { title: field.value, tone: tone.selectedIndex }
+      $('#undo').disabled = !!doc.draft || !doc.past.length
+      $('#redo').disabled = !!doc.draft || !doc.future.length
+      pages()
+      note(doc.draft ? '已保留草稿，应用后更新画面' : '与当前印样一致')
+    }
+    $('form').onsubmit = (e) => {
+      e.preventDefault()
+      if (mode.selectedIndex === 2) return
+      if (!field.value.trim()) {
+        field.focus()
+        return note('标题不能全为空格')
+      }
+      const doc = active()
+      if (!doc.draft) return note('没有待应用修改')
+      if (mode.selectedIndex === 1) {
+        mode.selectedIndex = 0
+        return note('模拟失败，草稿已保留，请重新应用')
+      }
+      doc.past.push(doc.current)
+      doc.future = []
+      doc.current = doc.draft
+      doc.draft = null
+      render('已应用，可撤销')
+    }
+    function travel(from, to, message) {
+      const doc = active()
+      if (mode.selectedIndex === 2 || doc.draft || !doc[from].length) return
+      doc[to].push(doc.current)
+      doc.current = doc[from].pop()
+      render(message)
+    }
+    $('#undo').onclick = () => travel('past', 'future', '已撤销')
+    $('#redo').onclick = () => travel('future', 'past', '已重做')
+    document.addEventListener('keydown', (e) => {
+      if (
+        !e.target.matches('input,select,textarea') &&
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === 'z'
+      ) {
+        e.preventDefault()
+        $(e.shiftKey ? '#redo' : '#undo').click()
+      }
+    })
+    query.oninput = () => {
+      state.query = query.value
+      pages()
+      note('当前画面仍为 ' + active().current.title)
+    }
+    mode.onchange = () => render(mode.value)
+    $('#width input').oninput = (e) => {
+      state.width = +e.target.value
+      document.body.style.setProperty('--side', state.width + 'px')
+      note('已调整宽度')
+    }
+    $('#solid').onclick = () => {
+      state.solid = !state.solid
+      render('工具栏已切换')
+    }
+    $('#reset').onclick = () => {
+      if (!confirm('清空三份印样的本地编辑与草稿？')) return
+      state = initial()
+      mode.selectedIndex = 0
+      render('已重置演示')
+    }
+    render('当前印样 ' + active().current.title)
+  </script>
+</html>

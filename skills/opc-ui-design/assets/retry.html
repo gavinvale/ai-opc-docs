@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竹简成员 · 邀请演示</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5ef;color:#19362f;font:16px/1.6 system-ui}
+main{width:min(92%,720px);margin:8vh auto}
+header,li,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(26px,5vw,38px);margin:12px 0 24px}
+ul{padding:0;border-top:2px solid}
+li{padding:18px 0;border-bottom:1px solid #a5b6ac}
+small{display:block;color:#455e54}
+strong{color:#136548;font-size:15px}
+li:has(.failed){background:#fbe8dc;box-shadow:inset 3px 0 #a22f11}
+li{padding-inline:12px}
+footer p{margin:8px 0}
+footer button{min-width:12em}
+li strong.pending{color:#455e54}
+.failed{color:#a22f11}
+button{background:#135844;color:white;border:0;padding:12px 18px;font:inherit;border-radius:6px;cursor:pointer}
+header button{background:transparent;color:inherit;text-decoration:underline}
+button:hover{background:#154238;color:white}
+button:focus-visible{outline:3px solid #983309;outline-offset:3px}
+button[aria-disabled=true]{background:#455e54;cursor:default}
+@media(max-width:520px){footer button{width:100%}main{margin:24px auto}li{gap:4px 12px;padding-block:14px}}
+</style>
+<main>
+<header>竹简 / 成员管理<button id="reset">重置演示</button></header>
+<h1>重发邀请</h1>
+<p>已选 3 位未激活成员。仅模拟发送。</p>
+<ul>
+<li><div><span>林青</span><small>编辑组</small></div><strong class="pending">待发送</strong></li>
+<li><div><span>许舟</span><small>项目协作组</small></div><strong class="pending">待发送</strong></li>
+<li><div><span>叶宁</span><small>设计组</small></div><strong class="pending">待发送</strong></li>
+</ul>
+<footer><p role="status">确认名单后发送</p><button id="send">发送 3 份邀请</button></footer>
+</main>
+<script>
+const send = document.querySelector('#send')
+const result = document.querySelector('[role=status]')
+const rows = [...document.querySelectorAll('strong')]
+document.querySelector('#reset').onclick = () => location.reload()
+send.onclick = () => {
+  if (send.getAttribute('aria-disabled') === 'true') return
+  const retry = rows.some(row => row.classList.contains('failed'))
+  const targets = retry ? rows.filter(row => row.classList.contains('failed')) : rows
+  send.setAttribute('aria-disabled','true')
+  send.textContent = '发送中…'
+  result.textContent = '正在发送 ' + targets.length + ' 份邀请'
+  targets.forEach(row => {
+    row.className = 'pending'
+    row.textContent = '发送中'
+  })
+  setTimeout(() => {
+    targets.forEach(row => {
+      const failed = !retry && row === rows[1]
+      row.className = failed ? 'failed' : ''
+      row.textContent = failed ? '发送失败 · 服务繁忙' : '已发送'
+    })
+    result.textContent = retry ? '3 份邀请均已发送' : '2 份已发送，1 份失败'
+    const failedName = document.querySelector('li:has(.failed) span')
+    send.textContent = failedName ? '仅重试' + failedName.textContent + '的 1 份邀请' : '发送完成'
+    if (!retry) send.removeAttribute('aria-disabled')
+  }, 500)
+}
+</script>
+</html>
