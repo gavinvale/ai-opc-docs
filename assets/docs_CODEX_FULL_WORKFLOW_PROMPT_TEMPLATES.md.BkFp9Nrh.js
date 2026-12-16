@@ -73,6 +73,8 @@ import{_ as a,o as n,c as p,a4 as e}from"./chunks/framework.C1XQjIxt.js";const u
 <span class="line"><span>页面内容与真实字段：【填写】</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>请基于项目现有设计语言（如已有项目）或目标品牌（如新项目）产出页面视觉规格。</span></span>
+<span class="line"><span>有参考稿时，说明哪些特征可以核实、哪些只是推断，以及保留、适配或舍弃的理由。范围内有其他页面时，用参考未覆盖的页面检查一致性。</span></span>
+<span class="line"><span>需要品牌动效时，沿用已确认的视觉焦点，说明节奏、关键姿态和减弱动态时的替代方式。</span></span>
 <span class="line"><span>覆盖布局、网格、字体、颜色、间距、密度、组件、图标、动效和响应式。</span></span>
 <span class="line"><span>至少覆盖主流程以及 Loading、Empty、Error、Success、Disabled、Focus、权限不足等适用状态。</span></span>
 <span class="line"><span>新项目如需确定视觉方向，先提出 2–3 个差异明确的方向，说明取舍并等待我选择。</span></span>
@@ -218,6 +220,7 @@ import{_ as a,o as n,c as p,a4 as e}from"./chunks/framework.C1XQjIxt.js";const u
 <span class="line"><span>重点状态：【Loading / Empty / Error / Success / Hover / Focus / Disabled / 其他】</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>请使用真实浏览器打开页面并实际截图。</span></span>
+<span class="line"><span>有滚动联动、动态背景或多段转场时，复用同场景 E2E 记录，检查中途遮挡、文字对比和反向退出。缺少连续帧或录屏时注明未验区间。</span></span>
 <span class="line"><span>对照确认稿检查布局、间距、字体、颜色、层级、溢出、响应式和组件一致性。</span></span>
 <span class="line"><span>实际操作关键任务，检查键盘可达、反馈、取消、错误恢复和权限状态。</span></span>
 <span class="line"><span>逐项记录预期、实际、截图路径、严重程度和复测条件。</span></span>
