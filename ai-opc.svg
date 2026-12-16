@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1=".85" x2=".94" y2=".24">
+      <stop stop-color="#00d9ff"/>
+      <stop offset=".5" stop-color="#185aff"/>
+      <stop offset="1" stop-color="#00eaff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".3" x2=".9" y2=".85">
+      <stop stop-color="#003eca"/>
+      <stop offset=".5" stop-color="#444eff"/>
+      <stop offset="1" stop-color="#9941ff"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1=".25" x2="1" y2=".65">
+      <stop stop-color="#0037cb"/>
+      <stop offset=".35" stop-color="#1475ff"/>
+      <stop offset=".65" stop-color="#853bff"/>
+      <stop offset="1" stop-color="#462bd8"/>
+    </linearGradient>
+    <linearGradient id="star" x2="0" y2="1">
+      <stop stop-color="#1484ff"/>
+      <stop offset="1" stop-color="#00e4ff"/>
+    </linearGradient>
+    <style>@media (prefers-color-scheme: dark) { #code { stroke: white } }</style>
+  </defs>
+  <path fill="url(#base)" d="M108 271Q85 302 117 316L199 353Q215 360 231 353L315 316Q346 301 325 271L379 335Q378 422 284 395L215 363 148 394Q49 426 46 340Z"/>
+  <path fill="url(#fold)" d="M228 136L368 201C472 248 426 428 295 399Q395 389 351 309Z"/>
+  <path fill="url(#ribbon)" d="M108 403C23 403-25 311 21 240L114 99C160 32 256 32 302 99L368 201 254 153C230 143 227 130 213 130Q198 130 189 145L73 318C46 357 70 401 108 403Z"/>
+  <path fill="url(#star)" d="M357 33Q360 27 362 33Q368 68 401 75Q406 77 401 79Q368 86 362 122Q360 127 357 122Q351 87 318 79Q313 77 318 75Q351 68 357 33Z"/>
+  <path id="code" fill="none" stroke="#073ec1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M186 239L159 263 186 286M254 239L281 263 254 286M234 224L208 303"/>
+</svg>
