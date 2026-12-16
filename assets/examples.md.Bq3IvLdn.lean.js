@@ -1,1 +1,0 @@
-import{_ as e,o as a,c as i,a4 as l}from"./chunks/framework.C1XQjIxt.js";const _=JSON.parse('{"title":"交互案例","description":"","frontmatter":{},"headers":[],"relativePath":"examples.md","filePath":"examples.md"}'),t={name:"examples.md"};function o(p,s,r,c,n,d){return a(),i("div",null,[...s[0]||(s[0]=[l("",2)])])}const h=e(t,[["render",o]]);export{_ as __pageData,h as default};
