@@ -256,7 +256,14 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.6X78nU6M.js";const u
 <span class="line"><span>影响模块：【填写】</span></span>
 <span class="line"><span>请重跑原失败用例和受影响的端到端关键路径，并说明测试选择依据。</span></span>
 <span class="line"><span>保留首次失败与修复后结果，不得覆盖首次报告。</span></span>
-<span class="line"><span>报告未执行、跳过、重试和环境差异。</span></span></code></pre></div><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test all  （作用：运行项目适用的完整测试层并汇总实际结果）</span></span>
+<span class="line"><span>报告未执行、跳过、重试和环境差异。</span></span></code></pre></div><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test explore</span></span>
+<span class="line"><span>测试环境前台 https://shop.example.com 和后台 https://admin.example.com 已发布，没有需求文档。</span></span>
+<span class="line"><span>用已授权的买家和管理员只读会话，分别探索功能，核对同一笔订单的编号和状态。</span></span>
+<span class="line"><span>分项目报告覆盖与缺陷，单列跨端结果、受阻场景和待确认规则。</span></span></code></pre></div><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test explore</span></span>
+<span class="line"><span>测试环境前台 https://shop.example.com 只测我的订单和个人中心。</span></span>
+<span class="line"><span>后台 https://admin.example.com 只测订单管理和用户管理。</span></span>
+<span class="line"><span>核对同一订单、同一用户在两端的资料，仅使用已授权的只读会话。</span></span>
+<span class="line"><span>分模块报告执行范围、未匹配项和跨端结果。</span></span></code></pre></div><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test all  （作用：运行项目适用的完整测试层并汇总实际结果）</span></span>
 <span class="line"><span>本次交付范围：【填写】</span></span>
 <span class="line"><span>需求/契约版本：【填写】</span></span>
 <span class="line"><span>请实际运行当前项目所有适用测试层：单元、组件、API、集成、E2E、视觉及工程检查。</span></span>
@@ -299,4 +306,4 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.6X78nU6M.js";const u
 <span class="line"><span>6. 已知缺陷、风险和后续任务。</span></span>
 <span class="line"><span>7. 部署前置条件、步骤、监控和回滚方案。</span></span>
 <span class="line"><span>8. 负责人、交接对象和待办。</span></span>
-<span class="line"><span>不得把未验证内容写成通过，不得自行部署或发布。</span></span></code></pre></div><hr>`,67)])])}const b=a(l,[["render",i]]);export{u as __pageData,b as default};
+<span class="line"><span>不得把未验证内容写成通过，不得自行部署或发布。</span></span></code></pre></div><hr>`,69)])])}const b=a(l,[["render",i]]);export{u as __pageData,b as default};
