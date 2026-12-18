@@ -1,1 +1,0 @@
-import{_ as e,o as r,c as h,a2 as t}from"./chunks/framework.6X78nU6M.js";const p=JSON.parse('{"title":"版本记录","description":"","frontmatter":{},"headers":[],"relativePath":"CHANGELOG.md","filePath":"CHANGELOG.md"}'),o={name:"CHANGELOG.md"};function i(l,a,n,d,_,s){return r(),h("div",null,[...a[0]||(a[0]=[t("",63)])])}const u=e(o,[["render",i]]);export{p as __pageData,u as default};
