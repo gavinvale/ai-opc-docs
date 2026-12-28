@@ -114,11 +114,12 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>确认页面范围：【填写】</span></span>
 <span class="line"><span>确认关键交互和状态：【填写】</span></span>
 <span class="line"><span>尚未确认项：【填写】</span></span>
-<span class="line"><span>请以该版本作为开发设计基线；如开发发现与需求或技术约束冲突，先报告影响，不自行改变已确认的产品行为。</span></span></code></pre></div><h3 id="阶段-07-技术架构方案" tabindex="-1">阶段 07：技术架构方案 <a class="header-anchor" href="#阶段-07-技术架构方案" aria-label="Permalink to &quot;阶段 07：技术架构方案&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff  （作用：整理技术架构、API 契约或前后端交接内容）</span></span>
+<span class="line"><span>请以该版本作为开发设计基线；如开发发现与需求或技术约束冲突，先报告影响，不自行改变已确认的产品行为。</span></span></code></pre></div><h3 id="阶段-07-技术架构方案" tabindex="-1">阶段 07：技术架构方案 <a class="header-anchor" href="#阶段-07-技术架构方案" aria-label="Permalink to &quot;阶段 07：技术架构方案&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff architecture  （作用：确定项目技术架构与工程规范）</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>需求基线：【编号/版本】</span></span>
 <span class="line"><span>产品/UX/UI 基线：【路径和版本】</span></span>
-<span class="line"><span>项目技术栈与现有架构：【填写/让你从代码核实】</span></span>
+<span class="line"><span>项目情况：【从零新建 / 沿用已有架构 / 重大调整】</span></span>
+<span class="line"><span>项目技术栈与约束：【填写或结合现有工程核实】</span></span>
 <span class="line"><span>前后端仓库/服务：【填写】</span></span>
 <span class="line"><span>数据存储与外部依赖：【填写】</span></span>
 <span class="line"><span>职责分工：【前端负责人、后端负责人、其他】</span></span>
@@ -131,6 +132,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>5. 日志、审计、可观测性。</span></span>
 <span class="line"><span>6. 测试环境、测试数据和 E2E 方案。</span></span>
 <span class="line"><span>7. 部署影响、回滚策略和风险。</span></span>
+<span class="line"><span>说明技术选型、目录分工、依赖方向与工程规范。新项目等我确认架构后再初始化。已有工程复用现状，重大调整先评估影响、迁移与回退。</span></span>
 <span class="line"><span>区分已有架构事实与建议。重大技术/数据决策列出选项和影响，等待我确认。</span></span></code></pre></div><h3 id="阶段-08-api-契约与前后端交接" tabindex="-1">阶段 08：API 契约与前后端交接 <a class="header-anchor" href="#阶段-08-api-契约与前后端交接" aria-label="Permalink to &quot;阶段 08：API 契约与前后端交接&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff  （作用：整理技术架构、API 契约或前后端交接内容）</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>需求编号/版本：【填写】</span></span>
