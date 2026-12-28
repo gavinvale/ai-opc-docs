@@ -1,0 +1,1 @@
+import{_ as a,o as e,c as i,a2 as l}from"./chunks/framework.D0fbynBy.js";const h=JSON.parse('{"title":"交互案例","description":"","frontmatter":{},"headers":[],"relativePath":"examples.md","filePath":"examples.md"}'),o={name:"examples.md"};function t(p,s,r,c,n,d){return e(),i("div",null,[...s[0]||(s[0]=[l("",2)])])}const _=a(o,[["render",t]]);export{h as __pageData,_ as default};

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山禾木作 · 预约改期演示</title>
+<style>
+body{margin:6vh auto;padding:0 5%;max-width:42rem;background:#faf8f3;color:#21372e;font:1rem/1.7 system-ui}
+header,section,footer{border-bottom:1px solid #c4c7bc;padding:1rem 0}
+button,select{font:inherit;border:1px solid #607569;background:transparent;color:inherit;padding:.4rem .8rem;border-radius:.35rem;margin:.3rem 0}
+button:first-of-type{background:#205442;color:white}button:disabled{opacity:.5}
+summary{cursor:pointer}output{display:block;color:#843714}h1{font:600 2rem serif}
+</style>
+<header>山禾木作　/　演示数据　 <label>身份 <select id="role"><option>店员</option><option>只读</option></select></label></header>
+<main><h1>周六的预约</h1>
+<p id="count"></p>
+<section id="list"><label>时段 <select id="filter"><option>全部</option><option>上午</option><option>下午</option></select></label>
+<p id="row"></p><button id="open">查看预约</button></section>
+<section id="detail" hidden><h2>林舟 · 木勺课</h2><p id="current"></p>
+<label>改到 <select id="slot"><option>上午</option><option>下午</option></select></label>
+<p><label><input id="fail" type="checkbox"> 模拟下次提交失败</label></p>
+<button id="save">确认改期</button> <button id="back">返回列表</button></section>
+<output id="message" aria-live="polite"></output></main>
+<footer><button id="reset">重置演示</button></footer>
+<script>
+const byId = id => document.getElementById(id)
+let booked = '上午'
+function render(message = '') {
+  const visible = byId('filter').value === '全部' || byId('filter').value === booked
+  byId('row').textContent = visible ? '林舟 · 木勺课 · ' + booked : '该时段暂无预约'
+  byId('open').hidden = !visible
+  byId('count').textContent = booked === '上午' ? '上午已满 · 下午余 1 位' : '上午余 1 位 · 下午已满'
+  byId('current').textContent = '已约' + booked
+  byId('save').disabled = byId('role').value === '只读' || byId('slot').value === booked
+  byId('message').textContent = message
+}
+function showDetail(active) {
+  byId('detail').hidden = !active
+  byId('list').hidden = active
+  byId('slot').value = booked
+  render()
+  byId(active ? 'slot' : byId('open').hidden ? 'filter' : 'open').focus()
+}
+for (const id of ['role','filter','slot']) byId(id).onchange = () => render()
+byId('open').onclick = () => showDetail(true)
+byId('back').onclick = () => showDetail(false)
+byId('save').onclick = () => {
+  if (byId('fail').checked) {
+    byId('fail').checked = false
+    return render('改期失败，原预约保留。请重试。')
+  }
+  booked = byId('slot').value
+  render('已改到' + booked)
+}
+byId('reset').onclick = () => {
+  booked = '上午'
+  byId('role').selectedIndex = byId('filter').selectedIndex = 0
+  byId('fail').checked = false
+  showDetail(false)
+}
+render()
+</script></html>
