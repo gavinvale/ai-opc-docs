@@ -1,7 +1,7 @@
 import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u=JSON.parse('{"title":"提示词模板","description":"","frontmatter":{},"headers":[],"relativePath":"docs/CODEX_FULL_WORKFLOW_PROMPT_TEMPLATES.md","filePath":"docs/CODEX_FULL_WORKFLOW_PROMPT_TEMPLATES.md"}'),l={name:"docs/CODEX_FULL_WORKFLOW_PROMPT_TEMPLATES.md"};function i(t,s,c,o,d,h){return n(),p("div",null,[...s[0]||(s[0]=[e(`<h1 id="提示词模板" tabindex="-1">提示词模板 <a class="header-anchor" href="#提示词模板" aria-label="Permalink to &quot;提示词模板&quot;">​</a></h1><h2 id="新需求从零到一-完整流程" tabindex="-1">新需求从零到一：完整流程 <a class="header-anchor" href="#新需求从零到一-完整流程" aria-label="Permalink to &quot;新需求从零到一：完整流程&quot;">​</a></h2><h3 id="team-分批实施示例" tabindex="-1">Team 分批实施示例 <a class="header-anchor" href="#team-分批实施示例" aria-label="Permalink to &quot;Team 分批实施示例&quot;">​</a></h3><p>每次选一条，先核实上一步的确认和证据。两个角色分别在自己的项目中执行。</p><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-workflow team frontend 先讨论活动管理需求，暂不开发。</span></span>
 <span class="line"><span>$opc-product-design 从前台报名页反推后台功能，列出推导依据和待确认项。</span></span>
 <span class="line"><span>$opc-build frontend REQ-001 按已确认方案先做 UI，使用 Mock 并整理接口需求。</span></span>
-<span class="line"><span>$opc-visual-qa 核对列表与详情的视觉和交互，注明模拟范围。</span></span>
+<span class="line"><span>$opc-test visual 核对列表与详情的视觉和交互，注明模拟范围。</span></span>
 <span class="line"><span>$opc-workflow team backend 核对活动管理需求和权限边界，先讨论。</span></span>
 <span class="line"><span>$opc-handoff 设计详情契约，列明待双方确认的问题。</span></span>
 <span class="line"><span>$opc-build backend 按确认的 v1 实现详情，在隔离环境测试并交接。</span></span>
@@ -10,7 +10,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>$opc-acceptance 对照确认版本分别报告本批与整体结论。</span></span></code></pre></div><h3 id="按任务调用专业工具" tabindex="-1">按任务调用专业工具 <a class="header-anchor" href="#按任务调用专业工具" aria-label="Permalink to &quot;按任务调用专业工具&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-ui-design 准备两个预约页方向，优先使用会话可用的专业设计工具，保留现有组件。</span></span>
 <span class="line"><span>$opc-doctor providers 核对项目工具与官方插件，区分安装、会话可见、已授权、可执行和受阻，列出职责与回退原因。对照指定的升级前快照列出待复测项。</span></span>
 <span class="line"><span>$opc-test 用固定样例复测指定工具版本，检查输出兼容性、覆盖缺口、返工和成本，给出同条件下的调度建议。</span></span>
-<span class="line"><span>$opc-handoff architecture 评审技术选型，列出决策记录与退出条件。</span></span>
+<span class="line"><span>$opc-architecture 评审技术选型，列出决策记录与退出条件。</span></span>
 <span class="line"><span>$opc-handoff database 评审数据迁移，列出兼容、演练与恢复条件。</span></span>
 <span class="line"><span>$opc-status knowledge 查看项目知识索引，列出事实、路径、版本与冲突。</span></span>
 <span class="line"><span>$opc-test review 独立审查最终差异，列出检查报告与独立意见。</span></span>
@@ -114,7 +114,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>确认页面范围：【填写】</span></span>
 <span class="line"><span>确认关键交互和状态：【填写】</span></span>
 <span class="line"><span>尚未确认项：【填写】</span></span>
-<span class="line"><span>请以该版本作为开发设计基线；如开发发现与需求或技术约束冲突，先报告影响，不自行改变已确认的产品行为。</span></span></code></pre></div><h3 id="阶段-07-技术架构方案" tabindex="-1">阶段 07：技术架构方案 <a class="header-anchor" href="#阶段-07-技术架构方案" aria-label="Permalink to &quot;阶段 07：技术架构方案&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff architecture  （作用：确定项目技术架构与工程规范）</span></span>
+<span class="line"><span>请以该版本作为开发设计基线；如开发发现与需求或技术约束冲突，先报告影响，不自行改变已确认的产品行为。</span></span></code></pre></div><h3 id="阶段-07-技术架构方案" tabindex="-1">阶段 07：技术架构方案 <a class="header-anchor" href="#阶段-07-技术架构方案" aria-label="Permalink to &quot;阶段 07：技术架构方案&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-architecture  （作用：确定项目技术架构与工程规范）</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>需求基线：【编号/版本】</span></span>
 <span class="line"><span>产品/UX/UI 基线：【路径和版本】</span></span>
@@ -133,7 +133,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>6. 测试环境、测试数据和 E2E 方案。</span></span>
 <span class="line"><span>7. 部署影响、回滚策略和风险。</span></span>
 <span class="line"><span>说明技术选型、目录分工、依赖方向与工程规范。新项目等我确认架构后再初始化。已有工程复用现状，重大调整先评估影响、迁移与回退。</span></span>
-<span class="line"><span>区分已有架构事实与建议。重大技术/数据决策列出选项和影响，等待我确认。</span></span></code></pre></div><h3 id="阶段-08-api-契约与前后端交接" tabindex="-1">阶段 08：API 契约与前后端交接 <a class="header-anchor" href="#阶段-08-api-契约与前后端交接" aria-label="Permalink to &quot;阶段 08：API 契约与前后端交接&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff  （作用：整理技术架构、API 契约或前后端交接内容）</span></span>
+<span class="line"><span>区分已有架构事实与建议。重大技术/数据决策列出选项和影响，等待我确认。</span></span></code></pre></div><h3 id="阶段-08-api-契约与前后端交接" tabindex="-1">阶段 08：API 契约与前后端交接 <a class="header-anchor" href="#阶段-08-api-契约与前后端交接" aria-label="Permalink to &quot;阶段 08：API 契约与前后端交接&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-handoff  （作用：整理 API 契约或前后端交接内容）</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>需求编号/版本：【填写】</span></span>
 <span class="line"><span>接口所属服务：【填写】</span></span>
@@ -200,7 +200,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>环境与测试数据：【填写】</span></span>
 <span class="line"><span>Mock 边界：【填写】</span></span>
 <span class="line"><span>请验证真实组件/服务之间的集成。明确哪些使用 Mock、哪些连接真实隔离服务。</span></span>
-<span class="line"><span>检查数据流、事务、异常传播、超时、重试和清理。报告实际执行结果和未覆盖项。</span></span></code></pre></div><h4 id="_15-e2e-能力检测与授权" tabindex="-1">15. E2E 能力检测与授权 <a class="header-anchor" href="#_15-e2e-能力检测与授权" aria-label="Permalink to &quot;15. E2E 能力检测与授权&quot;">​</a></h4><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-e2e  （作用：检测或执行端到端测试，具体范围由后续说明确定）</span></span>
+<span class="line"><span>检查数据流、事务、异常传播、超时、重试和清理。报告实际执行结果和未覆盖项。</span></span></code></pre></div><h4 id="_15-e2e-能力检测与授权" tabindex="-1">15. E2E 能力检测与授权 <a class="header-anchor" href="#_15-e2e-能力检测与授权" aria-label="Permalink to &quot;15. E2E 能力检测与授权&quot;">​</a></h4><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test e2e  （作用：检测或执行端到端测试，具体范围由后续说明确定）</span></span>
 <span class="line"><span>请只检测当前项目的 E2E 能力：</span></span>
 <span class="line"><span>项目类型、包管理器/锁文件、已有 Cypress/Playwright/WebdriverIO 等框架、</span></span>
 <span class="line"><span>依赖版本、配置、用例、浏览器安装/启动状态、测试地址、服务和隔离数据。</span></span>
@@ -222,7 +222,7 @@ import{_ as a,o as n,c as p,a2 as e}from"./chunks/framework.D0fbynBy.js";const u
 <span class="line"><span>先列出将命中的测试用例和浏览器项目，再执行。</span></span>
 <span class="line"><span>覆盖正常路径、权限拒绝、异常、重试/恢复、刷新后的持久状态等适用场景。</span></span>
 <span class="line"><span>使用真实浏览器和授权的隔离服务；Mock 必须明确标注。</span></span>
-<span class="line"><span>报告实际命令、退出码、通过/失败/跳过/未执行数、失败截图/Trace/HTML 路径和缺失覆盖。</span></span></code></pre></div><h3 id="阶段-17–18-ui-视觉与-ux-交互验收" tabindex="-1">阶段 17–18：UI 视觉与 UX 交互验收 <a class="header-anchor" href="#阶段-17–18-ui-视觉与-ux-交互验收" aria-label="Permalink to &quot;阶段 17–18：UI 视觉与 UX 交互验收&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-visual-qa  （作用：使用真实浏览器对照设计稿检查视觉和交互表现）</span></span>
+<span class="line"><span>报告实际命令、退出码、通过/失败/跳过/未执行数、失败截图/Trace/HTML 路径和缺失覆盖。</span></span></code></pre></div><h3 id="阶段-17–18-ui-视觉与-ux-交互验收" tabindex="-1">阶段 17–18：UI 视觉与 UX 交互验收 <a class="header-anchor" href="#阶段-17–18-ui-视觉与-ux-交互验收" aria-label="Permalink to &quot;阶段 17–18：UI 视觉与 UX 交互验收&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="复制命令" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>$opc-test visual  （作用：使用真实浏览器对照设计稿检查视觉和交互表现）</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>页面/路由：【填写】</span></span>
 <span class="line"><span>已确认设计稿及版本：【路径/版本】</span></span>
